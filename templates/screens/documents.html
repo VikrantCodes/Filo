@@ -1,0 +1,68 @@
+<section id="screen-documents" class="screen" data-route="documents" aria-label="Files">
+  <header class="app-header">
+    <a class="wordmark" href="/" data-nav="landing">Filo</a>
+    <div class="app-header-actions">
+      <button id="btn-docs-back" class="btn btn-ghost btn-sm" type="button">
+        <span aria-hidden="true">←</span> Back
+      </button>
+    </div>
+  </header>
+
+  <main id="main-documents" class="content-main">
+    <div class="content-wrap">
+      <header class="content-head">
+        <div>
+          <h1 id="docs-title" class="content-title">Files</h1>
+          <p id="docs-sub" class="content-sub">Everything indexed for this subject.</p>
+        </div>
+        <div class="content-actions">
+          <button id="btn-docs-reset" class="btn btn-ghost btn-sm" type="button"
+                  title="Remove every file and the chat history">
+            Reset subject
+          </button>
+          <button id="btn-docs-add" class="btn btn-primary btn-sm" type="button">Add files</button>
+        </div>
+      </header>
+
+      <!-- Index-level totals -->
+      <dl class="stat-strip" id="index-summary">
+        <div class="stat">
+          <dt class="stat-value" id="sum-files">0</dt>
+          <dd class="stat-label">Files parsed</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-value" id="sum-sections">0</dt>
+          <dd class="stat-label">Sections extracted</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-value" id="sum-chunks">0</dt>
+          <dd class="stat-label">Chunks embedded</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-value" id="sum-chars">0</dt>
+          <dd class="stat-label">Characters indexed</dd>
+        </div>
+        <div class="stat stat-wide">
+          <dt class="stat-value stat-value-sm" id="sum-backend">—</dt>
+          <dd class="stat-label">Embedding backend</dd>
+        </div>
+      </dl>
+
+      <!-- One card per indexed file -->
+      <ul id="docs-list" class="file-list"></ul>
+
+      <!-- Shown only when the subject genuinely has no files. -->
+      <div id="docs-empty" class="empty-state is-hidden">
+        <span class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+            <path d="M14 3v5h5" />
+          </svg>
+        </span>
+        <p>No documents in this subject yet.</p>
+        <a class="btn btn-primary btn-sm" href="/create" data-nav="create">Add a document</a>
+      </div>
+    </div>
+  </main>
+</section>

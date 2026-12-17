@@ -1,0 +1,95 @@
+<section id="screen-chat" class="screen" data-route="chat" aria-label="Chat">
+  <header class="app-header app-header-chat">
+    <div class="app-header-left">
+      <button id="btn-chat-back" class="btn btn-ghost btn-sm" type="button">
+        <span aria-hidden="true">←</span> Library
+      </button>
+      <span class="subject-badge" id="chat-subject-badge">Subject</span>
+    </div>
+
+    <div class="app-header-actions app-header-actions-chat">
+      <span id="chat-conn" class="status-pill is-pending">Checking</span>
+      <button id="btn-chat-docs" class="btn btn-ghost btn-sm" type="button">Files</button>
+      <select id="select-model" class="select" aria-label="Chat model"></select>
+      <button id="btn-chat-clear" class="btn btn-ghost btn-sm" type="button"
+              title="Clear the chat history for this subject">Clear session</button>
+    </div>
+  </header>
+
+  <!-- Slide-over listing every indexed file, with removal from here too. -->
+  <aside id="chat-docs-drawer" class="drawer" hidden aria-label="Files in this subject">
+    <header class="drawer-head">
+      <h2 class="drawer-title">Files</h2>
+      <button id="btn-chat-docs-close" class="icon-round" type="button" title="Close">&times;</button>
+    </header>
+    <div id="chat-docs-list" class="drawer-body"></div>
+    <footer class="drawer-foot">
+      <button id="btn-chat-docs-manage" class="btn btn-ghost btn-sm" type="button">
+        Manage files
+      </button>
+    </footer>
+  </aside>
+
+  <!-- Inline reader shown when a citation is opened from the chat. -->
+  <aside id="chat-doc-panel" class="doc-panel" hidden aria-label="Citation preview">
+    <header class="doc-panel-head">
+      <div class="doc-panel-head-text">
+        <h2 id="chat-doc-panel-title" class="doc-panel-title">Document</h2>
+        <p id="chat-doc-panel-sub" class="doc-panel-sub"></p>
+      </div>
+      <div class="doc-panel-head-actions">
+        <div class="mode-switch mode-switch-sm" id="chat-doc-panel-modes" role="group" aria-label="Reading mode">
+          <button type="button" class="mode-btn is-active" data-mode="scroll">Scroll</button>
+          <button type="button" class="mode-btn" data-mode="page">Page</button>
+          <button type="button" class="mode-btn" data-mode="spread">Spread</button>
+        </div>
+        <label class="select-field">
+          <span class="select-label">Highlight</span>
+          <select id="chat-doc-panel-granularity" class="select" aria-label="Highlight granularity">
+            <option value="phrase">Exact phrase</option>
+            <option value="sentence">Sentence</option>
+            <option value="paragraph">Paragraph</option>
+            <option value="line">Line</option>
+            <option value="page" selected>Whole page</option>
+          </select>
+        </label>
+        <button id="btn-chat-doc-panel-full" class="icon-round" type="button"
+                title="Open in the full reader" aria-label="Open in the full reader">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
+          </svg>
+        </button>
+        <button id="btn-chat-doc-panel-close" class="icon-round" type="button" title="Close">&times;</button>
+      </div>
+    </header>
+    <nav class="doc-panel-pages" id="chat-doc-panel-pages" aria-label="Pages"></nav>
+    <div class="page-nav page-nav-sm" id="chat-panel-nav" hidden>
+      <button id="btn-panel-prev" class="icon-round" type="button" title="Previous page">
+        <span aria-hidden="true">←</span>
+      </button>
+      <span id="panel-nav-label" class="page-nav-label">Page 1 / 1</span>
+      <button id="btn-panel-next" class="icon-round" type="button" title="Next page">
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+    <div id="chat-doc-panel-canvas" class="reader reader-compact"></div>
+  </aside>
+
+  <main id="main-chat" class="chat-main">
+    <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"
+         aria-label="Conversation"></div>
+  </main>
+
+  <footer class="chat-footer">
+    <form id="form-chat" class="chat-composer" novalidate>
+      <input type="text" id="input-chat" class="chat-input"
+             placeholder="Message Filo…" autocomplete="off" aria-label="Message Filo" />
+      <button type="submit" id="btn-chat-send" class="btn btn-primary">Send</button>
+    </form>
+    <p class="chat-hint">
+      Filo answers only from your files and says so when it cannot find something.
+      <kbd>/</kbd> to focus · <kbd>Esc</kbd> to blur
+    </p>
+  </footer>
+</section>

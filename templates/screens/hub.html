@@ -1,0 +1,35 @@
+<section id="screen-hub" class="screen" data-route="hub" aria-label="Library">
+  <header class="app-header">
+    <a class="wordmark" href="/" data-nav="landing">Filo</a>
+    <div class="app-header-actions">
+      <button id="btn-hub-new" class="btn btn-primary btn-sm" type="button">New subject</button>
+    </div>
+  </header>
+
+  <main id="main-hub" class="center-main">
+    <div class="panel panel-wide">
+      <div class="panel-head panel-head-split">
+        <div>
+          <h1 id="hub-heading" class="panel-title">Your subjects</h1>
+          <p class="panel-lede">Pick a subject to ask questions against its files.</p>
+        </div>
+        <div class="hub-stats" id="hub-stats"></div>
+      </div>
+
+      <div id="workspace-grid" class="card-grid"></div>
+
+      <div id="hub-empty" class="empty-state">
+        <span class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+               stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9l2 2.5h7.5A1.5 1.5 0 0 1 20 8v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z" />
+          </svg>
+        </span>
+        <p>No subjects yet.</p>
+        <button class="btn btn-primary btn-sm" id="btn-empty-create" type="button">
+          Create your first subject
+        </button>
+      </div>
+    </div>
+  </main>
+</section>

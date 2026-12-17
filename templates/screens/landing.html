@@ -1,0 +1,40 @@
+<section id="screen-landing" class="screen active" data-route="landing" aria-label="Home">
+  <header class="app-header">
+    <a class="wordmark" href="/" data-nav="landing">Filo</a>
+    <div class="app-header-actions"></div>
+  </header>
+
+  <main id="main-landing" class="landing-main">
+    <div class="landing-hero landing-card">
+      <p class="hero-eyebrow">Offline study assistant</p>
+      <h1 class="hero-title title">Ask your notes.<br />Get cited answers.</h1>
+      <p class="hero-sub">
+        Drop in PDFs, slides, notes and code. Filo indexes everything locally
+        and answers with the exact page it came from.
+      </p>
+      <div class="hero-actions">
+        <button id="btn-landing-start" class="btn btn-primary btn-lg" type="button">
+          Start a subject
+        </button>
+        <button id="btn-landing-workspaces" class="btn btn-ghost btn-lg" type="button">
+          Open library
+        </button>
+      </div>
+      <p class="hero-note">Runs entirely on your machine. No account, no cloud, no telemetry.</p>
+    </div>
+
+    <!-- Saved subjects, kept beside the hero rather than buried below it. -->
+    <aside id="landing-existing" class="subject-rail" hidden aria-label="Your subjects">
+      <div class="subject-rail-head">
+        <h2 class="subject-rail-title">Your subjects</h2>
+        <span id="landing-workspace-count" class="subject-rail-count">0 subjects</span>
+      </div>
+      <div id="landing-subject-list" class="subject-rail-list"></div>
+    </aside>
+  </main>
+
+  <footer class="landing-footer">
+    <span id="conn-status" class="status-pill is-pending">Checking…</span>
+    <span class="landing-footer-note">No account · No telemetry · No cloud</span>
+  </footer>
+</section>

@@ -1,0 +1,102 @@
+<section id="screen-doc-viewer" class="screen" data-route="doc-viewer" aria-label="Document viewer">
+  <header class="app-header">
+    <a class="wordmark" href="/" data-nav="landing">Filo</a>
+    <div class="app-header-actions">
+      <button id="btn-doc-back" class="btn btn-ghost btn-sm" type="button">
+        <span aria-hidden="true">←</span> Back
+      </button>
+    </div>
+  </header>
+
+  <main id="main-viewer" class="viewer-shell">
+
+    <!-- Left rail: every file in the subject, then the pages of the open one. -->
+    <aside class="viewer-rail" aria-label="Documents and pages">
+      <div class="rail-block">
+        <h2 class="rail-title">Files</h2>
+        <ul id="viewer-file-list" class="rail-files"></ul>
+      </div>
+      <div class="rail-block rail-block-grow">
+        <h2 class="rail-title">Pages</h2>
+        <ol id="viewer-page-list" class="rail-pages"></ol>
+      </div>
+    </aside>
+
+    <!-- Reading pane -->
+    <div class="viewer-main">
+      <header class="viewer-head">
+        <div class="viewer-head-text">
+          <h1 id="doc-view-title" class="viewer-title">Document</h1>
+          <p id="doc-view-sub" class="viewer-sub"></p>
+        </div>
+        <div class="viewer-head-actions">
+          <span id="doc-view-kind" class="kind-badge">text</span>
+          <div class="mode-switch" id="doc-view-modes" role="group" aria-label="Reading mode">
+            <button type="button" class="mode-btn is-active" data-mode="scroll">Scroll</button>
+            <button type="button" class="mode-btn" data-mode="page">Page</button>
+            <button type="button" class="mode-btn" data-mode="spread">Spread</button>
+          </div>
+          <label class="select-field">
+            <span class="select-label">Highlight</span>
+            <select id="doc-view-granularity" class="select">
+              <option value="phrase">Exact phrase</option>
+              <option value="sentence">Sentence</option>
+              <option value="paragraph">Paragraph</option>
+              <option value="line">Line</option>
+              <option value="page" selected>Whole page</option>
+            </select>
+          </label>
+          <button id="btn-doc-close" class="btn btn-ghost btn-sm" type="button">Close</button>
+        </div>
+      </header>
+
+      <!-- Index totals for the open file -->
+      <dl class="stat-strip stat-strip-compact" id="doc-view-summary">
+        <div class="stat">
+          <dt class="stat-value" id="doc-stat-pages">0</dt>
+          <dd class="stat-label">Pages</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-value" id="doc-stat-chunks">0</dt>
+          <dd class="stat-label">Chunks</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-value" id="doc-stat-chars">0</dt>
+          <dd class="stat-label">Characters</dd>
+        </div>
+      </dl>
+
+      <!-- Page navigation, shown in page and spread modes -->
+      <div class="page-nav" id="page-nav" hidden>
+        <button id="btn-page-prev" class="icon-round" type="button" title="Previous page">
+          <span aria-hidden="true">←</span>
+        </button>
+        <span id="page-nav-label" class="page-nav-label">Page 1 / 1</span>
+        <button id="btn-page-next" class="icon-round" type="button" title="Next page">
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- Find within the open file -->
+      <div class="findbar">
+        <label class="findbar-label" for="doc-view-find-input">Find</label>
+        <input type="text" id="doc-view-find-input" class="findbar-input"
+               placeholder="Search this file…" autocomplete="off" />
+        <span id="doc-view-find-count" class="findbar-count">0 / 0</span>
+        <button id="doc-view-find-prev" class="icon-round" type="button" title="Previous match">
+          <span aria-hidden="true">↑</span>
+        </button>
+        <button id="doc-view-find-next" class="icon-round" type="button" title="Next match">
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+
+      <!-- Extracted text, page by page -->
+      <div id="doc-view-canvas" class="reader">
+        <div id="doc-view-empty" class="empty-state is-hidden">
+          <p>No extractable text in this file.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
