@@ -10,7 +10,7 @@
 ## First run
 
 ```bash
-git clone <your-fork-url> Filo
+git clone https://github.com/VikrantCodes/Filo.git
 cd Filo
 make install          # or: pip3 install -r requirements.txt
 

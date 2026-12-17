@@ -1,5 +1,11 @@
 # Filo — your notes, indexed and cited
 
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/flask-3.1-000000?style=flat-square&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![Ollama](https://img.shields.io/badge/ollama-required-111111?style=flat-square&logo=ollama&logoColor=white)](https://ollama.com/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
+[![Local only](https://img.shields.io/badge/network-local%20only-10b981?style=flat-square)](#security)
+
 An offline-first document RAG assistant. Attach lecture notes, slides, source
 code, spreadsheets or scans — in one batch, mixed formats and all — ask a
 question, and get an answer that cites the exact page and passage it came
@@ -7,6 +13,14 @@ from. Click the citation and the reader opens on that page with the sentence
 marked. Everything runs on your machine: no account, no telemetry, no cloud.
 
 Built with **Flask**, **Vanilla HTML/CSS/JS**, **numpy** and **Ollama**.
+
+```bash
+git clone https://github.com/VikrantCodes/Filo.git
+cd Filo
+make install
+ollama pull lfm3:1.7b
+make run          # http://127.0.0.1:5000
+```
 
 | | |
 |---|---|
@@ -53,7 +67,7 @@ Requires **Python 3.10+** and [Ollama](https://ollama.com) running on
 `localhost:11434`.
 
 ```bash
-git clone <repo>
+git clone https://github.com/VikrantCodes/Filo.git
 cd Filo
 make install           # pip3 install -r requirements.txt
 make install-dev       # ... plus Playwright, for the browser test suites
@@ -497,3 +511,17 @@ the tests all run natively.
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
+
+## Project links
+
+| | |
+|---|---|
+| **Repository** | [`VikrantCodes/Filo`](https://github.com/VikrantCodes/Filo) |
+| **Issues** | [github.com/VikrantCodes/Filo/issues](https://github.com/VikrantCodes/Filo/issues) |
+| **Clone** | `git clone https://github.com/VikrantCodes/Filo.git` |
+
+Filo is free and open source under the MIT licence. Contributions are
+welcome — open an issue describing the problem first, then send a pull
+request against `main`. Every change should keep `make verify` green and
+leave the offline guarantees intact: no CDN, no telemetry, no network calls
+except to a local Ollama.
